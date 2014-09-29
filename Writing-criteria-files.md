@@ -6,13 +6,30 @@ investigating a student submission. The criteria file specifies what
 an assignment, which can later be recombined by the grading coordinator.
 
 ## JSON or YAML?
+`socrates` originally read only JSON files as input for criteria files,
+but it was soon discovered that JSON files are a pain to write manually.
+The YAML format is much simpler and friendlier, so the PyYAML library
+was included and `socrates` can read grade files that are both JSON
+and YAML.
+
+If you are just getting started, using YAML is recommended. Eventually,
+JSON support may be removed.
+
 
 ## File types
-Coming soon!
+`socrates` currently has support for the following file types:
 
+* plain text files
+* Python (`.py`) files
+* [Picobot][pb] programs (`.txt` files containing Picobot rules)
+
+More information about using these files will appear here in due time.
 
 ## Tests
 Coming soon!
 
 ### Test sets
 Coming soon!
+
+
+[pb]: http://www.cs.hmc.edu/csforall/Introduction/Introduction.html#picobot
