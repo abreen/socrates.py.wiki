@@ -13,6 +13,10 @@ run the `socrates.py` file using Python 3.3 or later. All of
 your interaction with `socrates` will be done using this
 Python file.
 
+### Setting up a configuration file
+
+Coming soon!
+
 ## Using `socrates`
 
 `socrates` runs in one of several *modes*. At present, `socrates`
