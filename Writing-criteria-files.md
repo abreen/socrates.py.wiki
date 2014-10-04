@@ -5,15 +5,6 @@ investigating a student submission. The criteria file specifies what
 *group*, which allows different graders to grade disjoint subsets of
 an assignment, which can later be recombined by the grading coordinator.
 
-## JSON or YAML?
-`socrates` originally supported only JSON files for criteria files,
-but it was soon discovered that JSON files are a pain to write manually.
-The YAML format is much easier to write, so the PyYAML library has
-been included and `socrates` can read grade files in either format.
-
-If you are just getting started, using YAML is recommended. Eventually,
-JSON support may be removed.
-
 
 ## File types
 `socrates` currently has support for the following file types:
