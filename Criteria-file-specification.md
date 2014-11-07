@@ -86,7 +86,7 @@ A list of YAML dictionaries specifying the files that `socrates` should expect i
 
 ## Specifying files
 
-Minimally, a file dictionary must have the `type` and `path` fields. Specifying `type` allows `socrates` to import the appropriate underlying implementation of the file type that knows how to read in the part of the YAML for that file. The `path` field allows `socrates`' grading code to open the file or take all the points for a file if it's missing.
+Minimally, a file dictionary must have the `type` and `path` fields. Specifying `type` allows `socrates` to import the appropriate underlying implementation of the file type that knows how to parse the part of the YAML for that file. The `path` field allows `socrates`' grading code to open the file or take all the points for a file if it's missing.
 
 ### Python files
 
@@ -102,10 +102,92 @@ An integer or a float. This point value is deducted from a student's score when 
 
 #### `tests`
 
-A list of *Python file test* dictionaries. These dictionaries are tests of an entire Python file. These tests usually run the module itself and check output, for example. Possible choices of Python file tests are enumerated below.
+A list of *Python file test* dictionaries. These dictionaries are tests of an entire Python file. These tests usually run the module itself and check output, for example. Possible choices of Python file tests are enumerated below, after the discussion of Python function tests.
 
 #### `functions`
 
 A list of *Python function* dictionaries. These dictionaries specify an entire Python function, including its name, parameters and point value. Like with files, `socrates` inspects a Python module after it's been imported to find the functions that were loaded. If `socrates` can't find a function, it takes the entire point value of that function, and moves on to the next function or file.
 
 Functions can also have their own tests. How to specify a Python function object and how to write its tests is covered below.
+
+### Creating Python function dictionaries and tests
+
+A Python function dictionary has three mandatory fields: `function_name`, a string, which specifies the name of the Python function; `parameters`, a list of strings that specify the names of the parameters in the expected order; and `point_value`, the value of the particular function. If `socrates` can't find a function specified by a Python function dictionary, it deducts the point value of the function from the student's score.
+
+Here's an example Python function dictionary:
+
+    function_name: encipher
+    parameters: ["str", "shift"]
+    point_value: 12
+
+This works, but it's not very useful, since `socrates` will only check for its existence. If we want to test whether it works on certain input, we have to add a `tests` field to the dictionary, which, like the Python file dictionary, is a list of Python function tests:
+
+    function_name: encipher
+    parameters: ["str", "shift"]
+    point_value: 12
+    tests:
+      - type: review
+        description: "enciper() should have a useful docstring"
+        deduction: 2
+
+We added a test of type `review`, which pauses the automatic grading and prompts a human. Since this is a Python function test, `socrates` also knows how to print the definition of the function to the terminal. Then, the human can decide whether to take the deduction.
+
+#### Types of Python function tests
+
+All Python function test objects must specify `type` and `deduction` fields. Currently, `review` and `eval` tests are supported.
+
+##### Tests of type `review`
+
+`review` tests print the function definition to the screen and prompt the human on whether the deduction should be taken. In addition to the `type` and `deduction` fields, `review` tests can specify the following other fields.
+
+###### `description`
+
+A string. *Required for `review` tests*. The string is printed so the human knows what they are deducting for.
+
+###### `print_target`
+
+A Boolean. Its default value is `true`. If this is set to `false`, `socrates` will not print the Python function to the terminal before prompting the human.
+
+##### Tests of type `eval`
+
+`eval` tests actually call the function with arguments specified in the criteria file.
+
+###### `description`
+
+A string. Optional for `eval` tests, since `socrates` can automatically construct a string that describes the test given the other fields.
+
+###### `input`
+
+A string. Optional (dependent on whether the Python function target actually waits for something from the standard in). While `socrates` runs the function, this input string gets sent to the program as if a human typed something on the console. Using `\n` in the YAML file simulates the human pressing Enter or Return.
+
+###### `arguments`
+
+A dictionary that maps strings (the name of a parameter) to values of any type (the actual argument to put in the function call). Optional (dependent on whether the Python function takes arguments at all).
+
+###### `output`
+
+A string. Optional (dependent on whether the Python function target actually prints something to the standard out that you care about checking). An exact string match is made between the string specified here and the output of the function. If the output doesn't match, the test fails.
+
+###### `value`
+
+Any value. Optional (dependent on whether you care about checking the function's return value). Python's `==` operator is used between what the YAML parser gets from the criteria file and the actual value returned by the function. Rudimentary type checking is done (`socrates` should fail the test if the function returns `1.0` and the criteria specified `1`). If the value does not match the expected value, or the types do not match, the test fails.
+
+###### `random_seed`
+
+An integer. `socrates` supplies Python's built-in random number generator with this seed *just before* the function is called. This is so that you may test functions that use Python's `random` library.
+
+###### `write_output`
+
+A Boolean. Its default value is `true`. If `false` is specified, `socrates` will not write a diff to the grade file when a function fails an `eval` test. Usually, `socrates` writes something like this to the grade file:
+
+    -10            function foo("test", 0) should work correctly
+                       expected value: "test"
+                       produced value: ""
+                       expected output: "print test!\n"
+                       produced output: "blah blah blah!\n"
+
+If the expected output is too long, it can make the grade file look ugly. You can turn it off by setting `write_output` to `false`.
+
+### Python file tests
+
+A Python file test object is just a dictionary in a Python file dictionary's `tests` list. 
