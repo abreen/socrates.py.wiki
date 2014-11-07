@@ -5,6 +5,9 @@ investigating a student submission. The criteria file specifies what
 *group*, which allows different graders to grade disjoint subsets of
 an assignment, which can later be recombined by the grading coordinator.
 
+This page is a high-level overview of criteria files. If you want a
+complete specification of what a criteria file can contain,
+see [[Criteria file specification]].
 
 ## File types
 `socrates` currently has support for the following file types:
@@ -12,8 +15,7 @@ an assignment, which can later be recombined by the grading coordinator.
 * plain text files
 * Python (`.py`) files
 * [Picobot][pb] programs (`.txt` files containing Picobot rules)
-
-More information about using these files will appear here in due time.
+* [HMMM][hmmm] assembly programs
 
 ## Tests
 Coming soon!
@@ -23,3 +25,4 @@ Coming soon!
 
 
 [pb]: http://www.cs.hmc.edu/csforall/Introduction/Introduction.html#picobot
+[hmmm]: http://www.cs.hmc.edu/~cs5grad/cs5/hmmm/documentation/documentation.html
