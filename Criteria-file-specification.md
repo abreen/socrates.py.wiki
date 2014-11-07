@@ -106,4 +106,6 @@ A list of *Python file test* dictionaries. These dictionaries are tests of an en
 
 #### `functions`
 
-A list of *Python function* dictionaries. These dictionaries specify an entire Python function, including its name, parameters and point value. Functions can also have their own tests. How to specify a Python function object and how to write its tests is covered below.
+A list of *Python function* dictionaries. These dictionaries specify an entire Python function, including its name, parameters and point value. Like with files, `socrates` inspects a Python module after it's been imported to find the functions that were loaded. If `socrates` can't find a function, it takes the entire point value of that function, and moves on to the next function or file.
+
+Functions can also have their own tests. How to specify a Python function object and how to write its tests is covered below.
