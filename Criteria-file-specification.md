@@ -168,6 +168,18 @@ A dictionary that maps strings (the name of a parameter) to values of any type (
 
 A string. Optional (dependent on whether the Python function target actually prints something to the standard out that you care about checking). An exact string match is made between the string specified here and the output of the function. If the output doesn't match, the test fails.
 
+*Note:* you can also have `socrates` attempt to match a regular expression on the output instead of an exact string. To do this, specify a dictionary with one key-value pair instead of a string, with the key `match`. For example:
+
+    output: {"match": "\s*test.*"}
+
+`socrates` will try to compile the regular expression when it reads in the criteria file. Then it will try to match the regex when the function runs. If the match fails, `socrates` fails the test.
+
+*Second note:* you can *also* have `socrates` do an exact string match, but rather than specify a string in the criteria file, you can specify that `socrates` should try to open a file stored in its static directory for comparison. This option works similarly to the regex match option. For example:
+
+    output: {"file": "solution1.txt"}
+
+`socrates` will try to find the file `solution1.txt` in its static directory when it reads in the criteria file. The entire contents of that file will be matched when `socrates` tests the function. (For more information about the `socrates`' static directory and configuration, see [[the configuration and installation wiki page|Using-socrates]].)
+
 ###### `value`
 
 Any value. Optional (dependent on whether you care about checking the function's return value). Python's `==` operator is used between what the YAML parser gets from the criteria file and the actual value returned by the function. Rudimentary type checking is done (`socrates` should fail the test if the function returns `1.0` and the criteria specified `1`). If the value does not match the expected value, or the types do not match, the test fails.
