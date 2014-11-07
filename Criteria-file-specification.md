@@ -61,11 +61,11 @@ Here's a simple example of a complete criteria file:
 
 ### `name`
 
-The name of the assignment. This name doesn't have to match the `.yml` file name, although it probably should. It also does not have to be the same name used on WebSubmit. This value is used by `socrates` when it writes a grade file.
+A string. The name of the assignment. This name doesn't have to match the `.yml` file name, although it probably should. It also does not have to be the same name used on WebSubmit. This value is used by `socrates` when it writes a grade file.
 
 ### `due`
 
-The due date of the assignment. `socrates` compares the modification date of the files in a student's submission to this date and takes late penalties if applicable. This date & time string should be of the following form:
+A string. The due date of the assignment. `socrates` compares the modification date of the files in a student's submission to this date and takes late penalties if applicable. This date & time string should be of the following form:
 
     %B %d, %Y %I:%M %p
 
@@ -75,10 +75,35 @@ Or, as an example:
 
 ### `group`
 
-The grading group for this particular criteria. `socrates` supports writing several criteria files, each for different problems from the same assignment. This allows the grader or graders in a given group to grade only a subset of the problems in an assignment.
+A string. The grading group for this particular criteria. `socrates` supports writing several criteria files, each for different problems from the same assignment. This allows the grader or graders in a given group to grade only a subset of the problems in an assignment.
 
-The `group` field is simply a string. By convention, lowercase letters have been chosen (e.g., `a` for the first problem in the assignment, `b` for the second, etc.).
+By convention, lowercase letters have been chosen (e.g., `a` for the first problem in the assignment, `b` for the second, etc.).
 
 ### `files`
 
 A list of YAML dictionaries specifying the files that `socrates` should expect in the student's submission directory. The possible choices for these dictionaries are enumerated below.
+
+
+## Specifying files
+
+Minimally, a file dictionary must have the `type` and `path` fields. Specifying `type` allows `socrates` to import the appropriate underlying implementation of the file type that knows how to read in the part of the YAML for that file. The `path` field allows `socrates`' grading code to open the file or take all the points for a file if it's missing.
+
+### Python files
+
+A Python file's type is `python`. `path` should specify the name of the `.py` file, including the `.py` extension. This type also accepts other fields; these are enumerated below.
+
+#### `point_value`
+
+An integer or a float. The total value of the file. If the file is missing, `socrates` deducts this point value and moves on to the next file.
+
+#### `error_deduction`
+
+An integer or a float. This point value is deducted from a student's score when there was a fatal error importing the Python file. Any `ImportError` causes this deduction to be taken, notably `SyntaxError`. This is because Python will not load *any* part of the file as a result of a `SyntaxError`.
+
+#### `tests`
+
+A list of *Python file test* dictionaries. These dictionaries are tests of an entire Python file. These tests usually run the module itself and check output, for example. Possible choices of Python file tests are enumerated below.
+
+#### `functions`
+
+A list of *Python function* dictionaries. These dictionaries specify an entire Python function, including its name, parameters and point value. Functions can also have their own tests. How to specify a Python function object and how to write its tests is covered below.
