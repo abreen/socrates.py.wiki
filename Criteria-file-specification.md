@@ -6,52 +6,57 @@ Here's a simple example of a complete criteria file:
 
     ---
     name: ps2
-    due: "September 25, 2014 10:10 PM"
     group: b
+    due:
+      # after this date, a 10% late penalty is taken
+      0.10: "September 25, 2014 10:00 PM"
+      # after this date, a 100% penalty is taken
+      1.00: "September 26, 2014 10:00 PM"
     files:
-      - path: "ps2pr1.py"       # Hangman functions
+      - path: ps2pr1.py       # problem 1
         type: python
         point_value: 25
-        error_deduction: 20
+        error_deduction: 20   # taken if the Python interpreter cannot run the file
         tests:
-          - type: "review"
+          - type: review      # prompts a human for this deduction
             description: "file should have a comment at the top"
             deduction: 1
         functions:
-          - function_name: "add_spaces"
+          - function_name: add_spaces
+            # note: student parameter names are allowed to be different
             parameters: ["s"]
             point_value: 12
             tests:
-              - type: "review"
+              - type: review
                 description: "add_spaces() should have a docstring"
                 deduction: 1
-              - type: "set"
+              - type: set
                 deductions: {1: 2, 3: 3, 4: 4}
                 members:
-                  - type: "eval"
+                  - type: eval
                     description: "add_spaces('hello') should return 'h e l l o'"
                     arguments: {s: "hello"}
                     value: "h e l l o"
-                  - type: "eval"
+                  - type: eval
                     description: "add_spaces('x') should return 'x'"
                     arguments: {s: "x"}
                     value: "x"
-                  - type: "eval"
+                  - type: eval
                     description: "add_spaces('') should return ''"
                     arguments: {s: ""}
                     value: ""
-          - function_name: "num_diff"
+          - function_name: num_diff
             parameters: ["s1", "s2"]
             point_value: 12
             tests:
-              - type: "review"
+              - type: review
                 description: "num_diff() should have a docstring"
                 deduction: 1
-              - type: "eval"
+              - type: eval
                 description: "num_diff('alien', 'allen') should return 1"
                 arguments: {s1: "alien", s2: "allen"}
                 value: 1
-              - type: "eval"
+              - type: eval
                 description: "num_diff('same', 'same') should return 0"
                 arguments: {s1: "same", s2: "same"}
                 value: 0
@@ -61,7 +66,7 @@ Here's a simple example of a complete criteria file:
 
 ### `name`
 
-A string. The name of the assignment. This name doesn't have to match the `.yml` file name, although it probably should. It also does not have to be the same name used on WebSubmit. This value is used by `socrates` when it writes a grade file.
+A string. The name of the assignment. This value is used by `socrates` when it writes a grade file.
 
 ### `due`
 
