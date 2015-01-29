@@ -62,7 +62,7 @@ Here's a simple example of a complete criteria file:
                 value: 0
 
 
-## Top-level fields
+## Top-level attributes
 
 ### `name`
 
@@ -70,13 +70,15 @@ A string. The name of the assignment. This value is used by `socrates` when it w
 
 ### `due`
 
-A string. The due date of the assignment. `socrates` compares the modification date of the files in a student's submission to this date and takes late penalties if applicable. This date & time string should be of the following form:
+A dictionary mapping late-penalty multipliers to dates. `socrates` compares the modification date of the files in a student's submission to this date and takes late penalties if applicable. This date & time string should be of the following form:
 
     %B %d, %Y %I:%M %p
 
 Or, as an example:
 
     November 7, 2014 10:10 PM
+
+A "grace period" interval can also be enabled which will extend all due dates by a specified interval.
 
 ### `group`
 
@@ -91,11 +93,11 @@ A list of YAML dictionaries specifying the files that `socrates` should expect i
 
 ## Specifying files
 
-Minimally, a file dictionary must have the `type` and `path` fields. Specifying `type` allows `socrates` to import the appropriate underlying implementation of the file type that knows how to parse the part of the YAML for that file. The `path` field allows `socrates`' grading code to open the file or take all the points for a file if it's missing.
+Minimally, a file dictionary must have the `type` and `path` attributes. Specifying `type` allows `socrates` to import the appropriate underlying implementation of the file type that knows how to parse the part of the YAML for that file. The `path` field allows `socrates`' grading code to open the file or take all the points for a file if it's missing.
 
 ### Python files
 
-A Python file's type is `python`. `path` should specify the name of the `.py` file, including the `.py` extension. This type also accepts other fields; these are enumerated below.
+A Python file's type is `python`. `path` should specify the name of the `.py` file, including the `.py` extension. This type also accepts other attributes; these are enumerated below.
 
 #### `point_value`
 
@@ -117,7 +119,7 @@ Functions can also have their own tests. How to specify a Python function object
 
 ### Creating Python function dictionaries and tests
 
-A Python function dictionary has three mandatory fields: `function_name`, a string, which specifies the name of the Python function; `parameters`, a list of strings that specify the names of the parameters in the expected order; and `point_value`, the value of the particular function. If `socrates` can't find a function specified by a Python function dictionary, it deducts the point value of the function from the student's score.
+A Python function dictionary has three mandatory attributes: `function_name`, a string, which specifies the name of the Python function; `parameters`, a list of strings that specify the names of the parameters in the expected order; and `point_value`, the point value of the particular function. If `socrates` can't find a function specified by a Python function dictionary, it deducts the point value of the function from the student's score.
 
 Here's an example Python function dictionary:
 
@@ -125,7 +127,7 @@ Here's an example Python function dictionary:
     parameters: ["str", "shift"]
     point_value: 12
 
-This works, but it's not very useful, since `socrates` will only check for its existence. If we want to test whether it works on certain input, we have to add a `tests` field to the dictionary, which, like the Python file dictionary, is a list of Python function tests:
+This works, but it's not very useful, since `socrates` will only check for the existence of the `encipher()` function inside whatever Python file dictionary this function dictionary is nested. If we want to test whether it works on certain input, we have to add a `tests` field to the dictionary, which, like the Python file dictionary, is a list of Python function tests:
 
     function_name: encipher
     parameters: ["str", "shift"]
@@ -143,11 +145,11 @@ All Python function test objects must specify `type` and `deduction` fields. Cur
 
 ##### Tests of type `review`
 
-`review` tests print the function definition to the screen and prompt the human on whether the deduction should be taken. In addition to the `type` and `deduction` fields, `review` tests can specify the following other fields.
+`review` tests print the function definition to the screen and prompt the human on whether the deduction should be taken. In addition to the `type` and `deduction` fields, `review` tests can specify the following other fields:
 
 ###### `description`
 
-A string. *Required for `review` tests*. The string is printed so the human knows what they are deducting for.
+A string. Required. The string is printed so the human knows what they are deducting for.
 
 ###### `print_target`
 
@@ -159,7 +161,7 @@ A Boolean. Its default value is `true`. If this is set to `false`, `socrates` wi
 
 ###### `description`
 
-A string. Optional for `eval` tests, since `socrates` can automatically construct a string that describes the test given the other fields.
+A string. Required.
 
 ###### `input`
 
