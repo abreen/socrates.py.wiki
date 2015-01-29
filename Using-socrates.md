@@ -22,8 +22,6 @@ Coming soon!
 `socrates` runs in one of several *modes*. At present, `socrates`
 has the following modes:
 
-* *generate* mode (will probably soon be removed), a mode in which
-  skeleton criteria files can be created from a solution
 * *grade* mode, `socrates`' primary mode, in which a criteria file
   is specified along with the paths to files in a student's submission;
   a final grade file is written when `socrates` exits
@@ -42,4 +40,4 @@ common directory (known as the *dropbox*) that the grading
 coordinator owns.
 
 `socrates` can also be run locally. The final grade files would then
-be sent by the grader to the grading coordinator using other means.
+be sent by the grader to the grading coordinator by other means.
