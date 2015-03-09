@@ -21,4 +21,4 @@ This document describes the code style that contributors to `socrates` should co
   - two empty lines
 * Imports in a function or method should be grouped together (no empty lines between them), with the global imports appearing before the local imports, and a single empty line between the imports and the code
 * Classes in a module should be separated by two empty lines
-* Methods in a class should be separated by two empty lines
+* Methods in a class should be separated by one empty line
