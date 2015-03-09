@@ -11,6 +11,7 @@ This document describes the code style that contributors to `socrates` should co
 * All functions and methods should have descriptive docstrings (see PEP 257)
   - For multi-line docstrings, be sure to give the ending `"""` its own line
 * Do not put an empty line after a function or method's docstring before the code
+  - However, put an empty line after a class' docstring, if present
 * Avoid importing `*` from a module or package
 * Use double quotes for English sentences, like warning text (e.g, `"no submission files specified"`)
 * Use single quotes for dictionary keys, file extensions, and other keyword-like strings (e.g., `'deduction'` in a dict or `'plain'` as a file type)
