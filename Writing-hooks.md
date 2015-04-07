@@ -21,6 +21,7 @@ Available hooks
 ----------------
 
 *  `before_file_search`: after a criteria file is loaded, but before `socrates` starts to look for the files specified in the criteria file
+*  `before_exit`: after a grade file is written, but before `socrates` exits
 
 
 *More on hooks coming soon!*
