@@ -11,4 +11,6 @@ When `socrates` runs a hook, the following environment variables are available t
 *  `SOCRATES_DROPBOX_DIR`, the absolute path to the dropbox directory (where grade files are submitted)
 *  `SOCRATES_CRITERIA_DIR`, the absolute path to the directory containing the YAML criteria files
 
+If a hook exits with an abnormal status code, `socrates` stops immediately.
+
 *More on hooks coming soon!*
