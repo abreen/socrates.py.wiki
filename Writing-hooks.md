@@ -13,4 +13,10 @@ When `socrates` runs a hook, the following environment variables are available t
 
 If a hook exits with an abnormal status code, `socrates` stops immediately.
 
+Available hooks
+----------------
+
+*  `before_file_search`: after a criteria file is loaded, but before `socrates` starts to look for the files specified in the criteria file
+
+
 *More on hooks coming soon!*
