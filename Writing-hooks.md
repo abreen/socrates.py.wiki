@@ -1,0 +1,5 @@
+A *hook* is a program (usually a shell script) that is external to `socrates` but is executed by `socrates` at some point during the grading process. Hooks are attached to *triggers*, a name for a particular stage of an invocation of `socrates`.
+
+For example, the `before_file_search` trigger represents the point after a criteria file is loaded, but before `socrates` starts to search the submission directory for required files. When writing a criteria file, you may realize that your tests will require certain files to be present in the submission directory before `socrates` starts to grade. If you write a shell script to copy the necessary files, you can place the script in the `hooks` directory and specify the script's name in the criteria file, attaching it to the `before_file_search` trigger.
+
+*More on hooks coming soon!*
