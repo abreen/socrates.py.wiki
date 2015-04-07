@@ -12,39 +12,50 @@ Here's a simple example of a complete criteria file:
       0.10: "September 25, 2014 10:00 PM"
       # after this date, a 100% penalty is taken
       1.00: "September 26, 2014 10:00 PM"
+
+    # external programs socrates can run at various points ('triggers')
+    hooks:
+      # socrates will run the "ps2b-cleanup.sh" shell script before exiting
+      before_exit: ['ps2b-cleanup.sh']
+
     files:
-      - path: ps2pr1.py       # problem 1
+      - path: ps2pr1.py
         type: python
         point_value: 25
-        error_deduction: 20   # taken if the Python interpreter cannot run the file
+        error_deduction: 20   # taken if the Python interpreter cannot import the file
         tests:
           - type: review      # prompts a human for this deduction
             description: "file should have a comment at the top"
             deduction: 1
+
         functions:
           - function_name: add_spaces
             # note: student parameter names are allowed to be different
             parameters: ["s"]
-            point_value: 12
+            point_value: 12   # taken if this function is missing
             tests:
               - type: review
                 description: "add_spaces() should have a docstring"
                 deduction: 1
+
+                # example of test set (special): if 1 sub-test fails, 2 points are taken;
+                # if 3 sub-tests fail, 3 points are taken; 4 points are taken for 4+ failures
               - type: set
                 deductions: {1: 2, 3: 3, 4: 4}
                 members:
                   - type: eval
-                    description: "add_spaces('hello') should return 'h e l l o'"
                     arguments: {s: "hello"}
                     value: "h e l l o"
                   - type: eval
-                    description: "add_spaces('x') should return 'x'"
                     arguments: {s: "x"}
                     value: "x"
                   - type: eval
-                    description: "add_spaces('') should return ''"
+                    arguments: {s: "x"}
+                    value: "x"
+                  - type: eval
                     arguments: {s: ""}
                     value: ""
+
           - function_name: num_diff
             parameters: ["s1", "s2"]
             point_value: 12
@@ -53,11 +64,12 @@ Here's a simple example of a complete criteria file:
                 description: "num_diff() should have a docstring"
                 deduction: 1
               - type: eval
+                # for Python eval tests, this description is optional: if omitted, socrates
+                # creates a similar one
                 description: "num_diff('alien', 'allen') should return 1"
                 arguments: {s1: "alien", s2: "allen"}
                 value: 1
               - type: eval
-                description: "num_diff('same', 'same') should return 0"
                 arguments: {s1: "same", s2: "same"}
                 value: 0
 
@@ -85,6 +97,10 @@ A "grace period" interval can also be enabled which will extend all due dates by
 A string. The grading group for this particular criteria. `socrates` supports writing several criteria files, each for different problems from the same assignment. This allows the grader or graders in a given group to grade only a subset of the problems in an assignment.
 
 By convention, lowercase letters have been chosen (e.g., `a` for the first problem in the assignment, `b` for the second, etc.).
+
+### `hooks`
+
+A dictionary mapping triggers to lists of hook file names. For a given mapping, the key must be a valid, known trigger string and the list should contain zero or more file names of executables located in the `hooks` directory. See [[Writing hooks]].
 
 ### `files`
 
