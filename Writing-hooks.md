@@ -4,6 +4,8 @@ For example, the `before_file_search` trigger represents the point after a crite
 
 The working directory of a hook is the same one as the `socrates` process. (Since `socrates` invokes itself inside each submission directory when in `batch` mode, hooks should still work as expected in `batch` mode, too.)
 
+Hooks are only run in `grade` (and therefore `batch`) mode.
+
 When `socrates` runs a hook, the following environment variables are available to it:
 
 *  `SOCRATES_DIR`, the absolute path to the `socrates` installation
