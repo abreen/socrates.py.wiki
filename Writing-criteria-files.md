@@ -9,14 +9,6 @@ This page is a high-level overview of criteria files. If you want a
 complete specification of what a criteria file can contain,
 see [[Criteria file specification]].
 
-## File types
-`socrates` currently has support for the following file types:
-
-* plain text files
-* Python (`.py`) files
-* [Picobot][pb] programs (`.txt` files containing Picobot rules)
-* [HMMM][hmmm] assembly programs
-
 ## Tests
 Coming soon!
 
