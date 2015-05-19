@@ -2,4 +2,6 @@
 
 Obviously, there are some cases in which a test for `socrates` cannot be designed. For example, examining a solution for proper code style or appropriate documentation must be done by a human grader. For this task, the `review` test was created. When `socrates` finds a `review` test, it pauses the grading to allow the human grader to review a part of the submission and take deductions, if necessary.
 
+There are many other test *types*, like `review` tests, that define different commonly desired ways to test files submitted by students, some of which are defined only for particular types of submitted files (for example, `eval` tests for Python files have `socrates` evaluate a function with given arguments, or test a method to ensure it changes the state of an object properly).
+
 The ultimate goal is to automate as many tests as possible. However, `socrates` is a relatively new tool, and currently only has support for a few kinds of assignments.
