@@ -4,4 +4,4 @@ Obviously, there are some cases in which a test for `socrates` cannot be designe
 
 There are many other test *types*, like `review` tests, that define different commonly desired ways to test files submitted by students, some of which are defined only for particular types of submitted files (for example, `eval` tests for Python files have `socrates` evaluate a function with given arguments, or test a method to ensure it changes the state of an object properly).
 
-The ultimate goal is to automate as many tests as possible. However, `socrates` is a relatively new tool, and currently only has support for a few kinds of assignments.
+The ultimate goal is to automate as many tests as possible. However, `socrates` is under active development, and support for different test types and file types is continuing to expand.
