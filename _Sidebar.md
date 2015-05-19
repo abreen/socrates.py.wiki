@@ -14,8 +14,9 @@
 * [[Writing custom scripts]]
 
 **Detailed documentation**
-* [[Criteria file specification]]
+* [[Criteria file syntax]]
 * [[Python file type specification]]
+* [[Picobot file type specification]]
 
 **Development**
 * [[Extending socrates]]
