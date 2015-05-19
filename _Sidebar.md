@@ -2,9 +2,9 @@
 
 **Getting started**
 
-* [Introduction][About socrates]
-* [Installing][Installing socrates]
-* [Usage][Using socrates]
+* [[Introduction|About socrates]]
+* [[Installing|Installing socrates]]
+* [[Usage|Using socrates]]
 
 **Development**
 
