@@ -173,7 +173,7 @@ A Boolean. Its default value is `true`. If this is set to `false`, `socrates` wi
 
 ##### Tests of type `eval`
 
-`eval` tests actually call the function with arguments specified in the criteria file.
+`eval` tests actually call the function or method with arguments specified in the criteria file. For method calls, the object's type and attributes can be specified before and after the method call is run, in addition to the return value of the method.
 
 ###### `description`
 
@@ -206,6 +206,32 @@ A string. Optional (dependent on whether the Python function target actually pri
 ###### `value`
 
 Any value. Optional (dependent on whether you care about checking the function's return value). Python's `==` operator is used between what the YAML parser gets from the criteria file and the actual value returned by the function. Rudimentary type checking is done (`socrates` should fail the test if the function returns `1.0` and the criteria specified `1`). If the value does not match the expected value, or the types do not match, the test fails.
+
+###### `before` and `after`
+
+These should be set to *special object definitions* describing the "pre-state" and "post-state" of the object on which the method is called. `before` is required for method calls, but `after` is optional (dependent on whether you want to check the attributes of the object *after* the method is called). They are both used for `eval` tests of *methods only*.
+
+For example, take this fragment of a criteria file:
+
+    classes:
+        - class_name: Bicycle
+          point_value: 10
+          methods:
+            - method_name: get_color
+              parameters: []
+              point_value: 2
+              tests:
+                - type: eval
+                  deduction: 1
+                  before: !object:Bicycle {color: 'red', num_wheels: 2}
+                  after: !object:Bicycle {color: 'red', num_wheels: 2}
+                  value: 'red'
+
+The `eval` test above specifies that the `Bicycle` object that should be created has two attributes: `color` and `num_wheels`. `socrates` will populate an object with those attributes and call its `get_color()` method. It checks the return value of the method. Here, we also specify attributes in the `after`, which means that `socrates` will fail the test if the student's `get_color()` method actually changes the `color` or `num_wheels` fields. If `after` not specified, `socrates` only checks return values or output (based on `value` or `output`). Only the attributes specified in the special object definition for `after` are checked.
+
+###### `prompt`
+
+A Boolean. Optional. If `true`, then `socrates` will prompt the grader *before* it is about to take a deduction. This is useful to defend against rounding errors, for example. The human grader can be instructed to prevent `socrates` from taking certain deductions under special circumstances.
 
 ###### `random_seed`
 
