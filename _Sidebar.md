@@ -11,6 +11,7 @@
 **For teaching staff**
 * [[Writing criteria files]]
 * [[Writing hooks]]
+* [[Writing custom scripts]]
 
 **Detailed documentation**
 * [[Criteria file specification]]
