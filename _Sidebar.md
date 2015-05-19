@@ -15,6 +15,7 @@
 
 **Detailed documentation**
 * [[Criteria file specification]]
+* [[Python file type specification]]
 
 **Development**
 * [[Extending socrates]]
