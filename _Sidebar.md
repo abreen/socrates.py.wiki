@@ -13,7 +13,7 @@
 * [[Writing hooks]]
 * [[Writing custom scripts]]
 
-**Detailed documentation**
+**Detailed specifications**
 * [[Criteria file syntax]]
 * [[Python file type specification]]
 * [[Picobot file type specification]]
