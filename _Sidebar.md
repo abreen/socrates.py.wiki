@@ -2,7 +2,7 @@
 
 **Getting started**
 
-* [[About `socrates`]]
+* [About `socrates`][[About socrates]]
 
 **Development**
 
