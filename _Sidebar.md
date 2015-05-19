@@ -16,5 +16,5 @@
 * [[Criteria file specification]]
 
 **Development**
-
+* [[Extending socrates]]
 * [[Code style]]
