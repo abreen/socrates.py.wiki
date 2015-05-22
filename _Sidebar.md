@@ -4,6 +4,7 @@
 * [[About socrates]]
 * [[Installing socrates]]
 * [[Using socrates]]
+* [[Configuring socrates]]
 
 **For graders**
 * [[Grading with socrates]]
