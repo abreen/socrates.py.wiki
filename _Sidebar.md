@@ -1,9 +1,9 @@
 * [[Home]]
 
 **Getting started**
-* [[Introduction|About socrates]]
-* [[Installation|Installing socrates]]
-* [[Usage|Using socrates]]
+* [[About socrates]]
+* [[Installing socrates]]
+* [[Using socrates]]
 
 **For graders**
 * [[Grading with socrates]]
