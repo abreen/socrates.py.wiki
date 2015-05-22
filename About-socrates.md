@@ -18,7 +18,7 @@ Picobot            | `picobot`             | `review`, `diff` (inherits from `pl
 ## When built-in functionality is not enough
 Since `socrates` is a free and open source program, currently in development by teaching staff at [Boston University][bu], we encourage capable developers to [[help us extend socrates|Extending socrates]]. `socrates` is written in Python, and its file type and test type system was designed with modularity in mind, so that it may be adapted to test new file types and become useful for more people.
 
-However, we are aware that not everyone has the time or skill to contribute to `socrates` itself. In addition, we are aware that the criteria file format is *limited* in the sense that it does not allow teaching staff to design "custom" tests for a given assignment. (For more detail about criteria files, see [[Writing criteria files]].)
+However, we are aware that not everyone has the time or skill to contribute to `socrates` itself. In addition, we are aware that the criteria file format is *limited* in the sense that it does not allow teaching staff to write arbitrary code (e.g., a shell script) as part of a test. (For more detail about criteria files, see [[Writing criteria files]].)
 
 If you find that `socrates` does not support the types of files you want to test (for example, your students write code in Haskell, and `socrates` does not support evaluating Haskell code automatically), you can take one or both of the following approaches:
 
