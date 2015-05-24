@@ -22,6 +22,6 @@
 * [[Python file type specification]]
 * [[Picobot file type specification]]
 
-### Development
+## Development
 * [[Extending socrates]]
 * [[Code style]]
