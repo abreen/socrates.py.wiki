@@ -1,6 +1,7 @@
 * [[Home]]
 
-**Getting started**
+### Tutorial
+
 * [[About socrates]]
 * [[Installing socrates]]
 * [[Using socrates]]
