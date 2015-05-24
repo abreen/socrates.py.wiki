@@ -2,7 +2,7 @@
 
 For example, the simplest test that `socrates` can run is a `review` test. When `socrates` reaches a `review` test, it pauses the grading to allow the human grader to review a part of the submission and take deductions, if necessary. `review` tests are supported for all "plain text" file types.
 
-There are many other test *types*, like `review` tests, that define different commonly desired ways to test files submitted by students, some of which are defined only for particular types of submitted files (for example, `eval` tests for Python files have `socrates` evaluate a function with given arguments, or test a method to ensure it changes the state of an object properly).
+There are many other test *types* that define different commonly desired ways to test files submitted by students, some of which are defined only for particular types of submitted files (for example, `eval` tests for Python files have `socrates` evaluate a function with given arguments, or test a method to ensure it changes the state of an object properly).
 
 The ultimate goal is to automate as many tests as possible. However, `socrates` is under active development, and support for different test types and file types is continuing to expand. The following is a list of currently supported file types.
 
