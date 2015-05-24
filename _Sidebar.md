@@ -12,16 +12,16 @@
 ### For graders
 * [[Grading with socrates]]
 
-**For teaching staff**
+### For teaching staff
 * [[Writing criteria files]]
 * [[Writing hooks]]
 * [[Writing custom scripts]]
 
-**Detailed specifications**
+### Specifications
 * [[Criteria file syntax]]
 * [[Python file type specification]]
 * [[Picobot file type specification]]
 
-**Development**
+### Development
 * [[Extending socrates]]
 * [[Code style]]
