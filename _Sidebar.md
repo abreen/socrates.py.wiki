@@ -7,7 +7,9 @@
 * [[Using socrates]]
 * [[Configuring socrates]]
 
-**For graders**
+## Reference material
+
+### For graders
 * [[Grading with socrates]]
 
 **For teaching staff**
