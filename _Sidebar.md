@@ -1,6 +1,6 @@
 * [[Home]]
 
-### Tutorial
+## Tutorial
 
 * [[About socrates]]
 * [[Installing socrates]]
