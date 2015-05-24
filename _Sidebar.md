@@ -2,10 +2,10 @@
 
 ## Tutorial
 
-* [[About socrates]]
-* [[Installing socrates]]
-* [[Using socrates]]
-* [[Configuring socrates]]
+1. [[About socrates]]
+2. [[Installing socrates]]
+3. [[Using socrates]]
+4. [[Configuring socrates]]
 
 ## Reference material
 
