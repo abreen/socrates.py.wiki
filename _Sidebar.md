@@ -23,5 +23,6 @@
 * [[Picobot file type specification]]
 
 ## Development
+* [[Third-party code]]
 * [[Extending socrates]]
 * [[Code style]]
