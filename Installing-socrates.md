@@ -30,3 +30,13 @@ and hereafter typing `socrates` will invoke the program. However, this alias wil
 For `bash` shells, add the alias line to the file `~/.bashrc`.  
 For `zsh` shells, add the alias line to the file `~/.zshrc`.  
 For `csh` and other shells, see your shell's particular documentation on aliases.
+
+## Last step: configuration
+
+In order to run, `socrates` must be able to locate a configuration file (i.e., `socrates.ini`) that is assumed to be in the same directory as `socrates.py`. Notably, the configuration file specifies the following settings:
+
+* the file system location where criteria files for all assignments and groups are stored
+* the file system location to which grade files are written (the so-called "dropbox")
+* the file system locations where `socrates` can find files necessary to run certain tests (e.g., files to perform diffs against, or custom Python scripts to run)
+
+In the next section, [[Configuring socrates]], we'll discuss how to set up these locations and other configuration options by writing a `socrates.ini` file.
