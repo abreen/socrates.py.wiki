@@ -119,13 +119,3 @@ This mode will copy the grade files to the *dropbox* directory, the directory th
                 ...
 
 Since submission directories usually are named for the student whose submissions it contains (e.g., with a user name of some sort), the dropbox will organize grades by the student's name, then by assignment, and finally by group. If `socrates` finds an empty dropbox, or finds that there is no existing directory for a student, it will create it with "open" permissions (if possible).
-
-## The configuration file
-
-In these modes, `socrates` must be able to locate a configuration file (i.e., `socrates.ini`) that is assumed to be in the same directory as `socrates.py`. Notably, the configuration file specifies the following settings:
-
-* the file system location where criteria files for all assignments and groups are stored
-* the file system location to which grade files are written (the so-called "dropbox")
-* the file system locations where `socrates` can find files necessary to run certain tests (e.g., files to perform diffs against, or custom Python scripts to run)
-
-In the next section, [[Configuring socrates]], we'll discuss how to set up these locations and other configuration options by writing a `socrates.ini` file.
