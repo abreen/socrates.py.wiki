@@ -3,7 +3,7 @@
 `socrates` requires *at least* Python 3.3. Some features of `socrates` may be UNIX/Linux-dependent, so your mileage may vary on Windows or other systems.
 
 **Note**  
-This page assumes that `socrates` is installed such that simply typing `socrates` on your shell's command line will invoke `socrates`, wherever the `socrates.py` file is actually located. The common way to achieve this is to set up an *alias* in your shell's configuration file. For more on this, see [[Installing socrates]].
+This page assumes that `socrates` is installed and configured such that simply typing `socrates` on your shell's command line will invoke `socrates`, wherever the `socrates.py` file is actually located. The common way to achieve this is to set up an *alias* in your shell's configuration file. For more on this, see [[Installing socrates]] and [[Configuring socrates]].
 
 ## Using `socrates`
 
