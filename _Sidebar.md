@@ -4,8 +4,8 @@
 
 1. [[About socrates]]
 2. [[Installing socrates]]
-3. [[Using socrates]]
-4. [[Configuring socrates]]
+3. [[Configuring socrates]]
+4. [[Using socrates]]
 
 ## Reference material
 
