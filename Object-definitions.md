@@ -1,6 +1,6 @@
 An *object definition* allows you to specify a value of an object type for actual argument values to functions or methods, or values & return values of variables and functions or methods.
 
-An object definition always starts with `!object:` and contains the class of the object and any attributes of the object. For example, to create an object of type `Date` with `month`, `day`, and `year` attributes, use
+An object definition always starts with `!object:` and contains the class of the object and any attributes of the object. For example, to create an instance of a `Date` class with `month`, `day`, and `year` attributes, use
 
     !object:Date {month: 12, day: 1, year: 2015}
 
