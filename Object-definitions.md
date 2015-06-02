@@ -1,10 +1,10 @@
-An *object definition* allows you to specify a value of an object type for actual argument values to functions or methods, or values & return values of variables and functions or methods.
+An *object definition* allows you to specify a value of an object type for actual argument values to functions or methods, or values & return values of variables and functions or methods. Object definitions are used with `eval` tests for any target type (for more on `eval` tests, see [[Python file type]]).
 
 An object definition always starts with `!object:` and contains the class of the object and any attributes of the object. For example, to create an instance of a `Date` class with `month`, `day`, and `year` attributes, use
 
     !object:Date {month: 12, day: 1, year: 2015}
 
-in the criteria file, wherever a built-in YAML value could be used.
+in the criteria file, as values in `arguments`, or for `value`, `before` or `after`.
 
 For example: say we have the following solution to a problem given in a homework assignment, a small `Date` class in the file `date.py`:
 
