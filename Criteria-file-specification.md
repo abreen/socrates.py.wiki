@@ -101,7 +101,7 @@ For example:
 
     November 7, 2014 10:10 PM
 
-`socrates` will inspect the specified dates in chronological order and find the first date and time that comes after the date and time contained in the modification date of the file. If the modification date of the file comes before any of the specified dates, no late penalty is applied. For example, take this `due` definition from the example at the top of this page:
+`socrates` will inspect the specified dates in chronological order and find the first date and time that comes after the date and time contained in the modification date of the file. If the modification date of the file comes before the earliest date, no late penalty is applied. For example, take this `due` definition from the example at the top of this page:
 
     due:
       0.10: "September 25, 2014 10:00 PM"
