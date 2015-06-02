@@ -3,7 +3,53 @@ Criteria files are plain text files in [YAML](http://www.yaml.org/) format. Alth
 Briefly: a YAML document is simply a key-value dictionary (a.k.a., an associative array) that can contain other dictionaries nested arbitrarily. A key-value's pair can also contain a list as a value. YAML supports basic data types like strings, integers, floating-point numbers, and Boolean values. Comments can be added, and they begin with the hash (`#`) character.
 
 **Note**  
-In the official YAML specification, the key-value dictionary is referred to as a *map*. However, this documentation will refer to such an object as a *dictionary*, to create a convenient correspondence to Python.
+In the official YAML specification, the key-value dictionary is referred to as a *map*. However, this documentation will refer to such an object as a *dictionary*.
+
+## Top-level key-value pairs
+
+The following key-value pairs are at the "top level" of the criteria file and describe properties of the whole criteria file.
+
+Key name          | Type       | Description
+------------------|------------|-------------------------------------------------
+`name`            | string     | The name of the assignment. This value is used by `socrates` when it writes a grade file.
+`due`             | dictionary | A dictionary mapping late-penalty multipliers (real numbers between 0.0 and 1.0) to dates. `socrates` compares the modification date of the files in a student's submission to these dates and takes late penalties if applicable. See *`due` date format*.
+`group`           | string     | The grading group for this particular criteria. By convention, lower case letters starting from `"a"` are used.
+`hooks`           | dictionary | A mapping from *triggers* to lists of *hook* file names. See [[Writing hooks]].
+`files`           | list of file dictionaries | A list of files that `socrates` should expect in the student's submission directory. See *File dictionaries*.
+
+### `due` date format
+
+Note that the dates in the `due` dictionary should be of the following form:
+
+    %B %d, %Y %I:%M %p
+
+For example:
+
+    November 7, 2014 10:10 PM
+
+`socrates` will inspect the specified dates in chronological order and find the first date and time that comes after the date and time contained in the modification date of the file. If the modification date of the file comes before the earliest date, no late penalty is applied. For example, take this `due` definition from the example at the top of this page:
+
+    due:
+      0.10: "September 25, 2014 10:00 PM"
+      1.00: "September 26, 2014 10:00 PM"
+
+For a file last modified at 3 PM on September 25, `socrates` applies no late penalty.  
+For a file last modified at 11 PM on September 25, `socrates` applies a 10% penalty.  
+For a file last modified at 11 PM on September 26, `socrates` applies a 100% penalty, giving the submission no credit.
+
+Any number of multipliers can be used. If the 1.0 multiplier is not listed, extremely late submissions will be allowed with the penalty reflected by the latest date.
+
+A "grace period" interval can also be used, which simply extends all due dates universally by a given amount of time. See [[Configuring socrates]] for the `grace_period` configuration variable.
+
+## File dictionaries
+
+Minimally, a file dictionary must have the `type` and `path` attributes. Specifying `type` allows `socrates` to import the appropriate underlying implementation of the file type that knows how to parse the part of the YAML for that file. The `path` field allows `socrates`' grading code to open the file or take all the points for a file if it's missing.
+
+In the example at the top of this page, there is only one file dictionary, the one for the `ps2pr1.py` file.
+
+### Creating file dictionaries for particular file types
+
+See the sidebar for detailed coverage of the supported file types. A full list of the supported file types is available on the [[About socrates]] page.
 
 ## Example
 
@@ -77,50 +123,3 @@ Here's a simple example of a complete criteria file:
               - type: eval
                 arguments: {s1: "same", s2: "same"}
                 value: 0
-
-
-## Top-level key-value pairs
-
-The following key-value pairs are at the "top level" of the criteria file and describe properties of the whole criteria file.
-
-Key name          | Type       | Description
-------------------|------------|-------------------------------------------------
-`name`            | string     | The name of the assignment. This value is used by `socrates` when it writes a grade file.
-`due`             | dictionary | A dictionary mapping late-penalty multipliers (real numbers between 0.0 and 1.0) to dates. `socrates` compares the modification date of the files in a student's submission to these dates and takes late penalties if applicable. See *`due` date format*.
-`group`           | string     | The grading group for this particular criteria. By convention, lower case letters starting from `"a"` are used.
-`hooks`           | dictionary | A mapping from *triggers* to lists of *hook* file names. See [[Writing hooks]].
-`files`           | list of file dictionaries | A list of files that `socrates` should expect in the student's submission directory. See *File dictionaries*.
-
-### `due` date format
-
-Note that the dates in the `due` dictionary should be of the following form:
-
-    %B %d, %Y %I:%M %p
-
-For example:
-
-    November 7, 2014 10:10 PM
-
-`socrates` will inspect the specified dates in chronological order and find the first date and time that comes after the date and time contained in the modification date of the file. If the modification date of the file comes before the earliest date, no late penalty is applied. For example, take this `due` definition from the example at the top of this page:
-
-    due:
-      0.10: "September 25, 2014 10:00 PM"
-      1.00: "September 26, 2014 10:00 PM"
-
-For a file last modified at 3 PM on September 25, `socrates` applies no late penalty.  
-For a file last modified at 11 PM on September 25, `socrates` applies a 10% penalty.  
-For a file last modified at 11 PM on September 26, `socrates` applies a 100% penalty, giving the submission no credit.
-
-Any number of multipliers can be used. If the 1.0 multiplier is not listed, extremely late submissions will be allowed with the penalty reflected by the latest date.
-
-A "grace period" interval can also be used, which simply extends all due dates universally by a given amount of time. See [[Configuring socrates]] for the `grace_period` configuration variable.
-
-## File dictionaries
-
-Minimally, a file dictionary must have the `type` and `path` attributes. Specifying `type` allows `socrates` to import the appropriate underlying implementation of the file type that knows how to parse the part of the YAML for that file. The `path` field allows `socrates`' grading code to open the file or take all the points for a file if it's missing.
-
-In the example at the top of this page, there is only one file dictionary, the one for the `ps2pr1.py` file.
-
-### Creating file dictionaries for particular file types
-
-See the sidebar for detailed coverage of the supported file types. A full list of the supported file types is available on the [[About socrates]] page.
