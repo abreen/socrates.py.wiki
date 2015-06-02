@@ -25,6 +25,8 @@
 *These pages also cover the supported test types.*
 * [[Python file type]]
 * [[Picobot file type]]
+* [[HMMM file type]]
+* [[Logisim file type]]
 
 ## Development
 * [[Third-party code]]
