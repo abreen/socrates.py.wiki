@@ -1,4 +1,4 @@
-An *object definition* allows you to specify a value of an object type for actual argument values to functions or methods, or values & return values of variables and functions or methods. Object definitions are used with `eval` tests for any target type (for more on `eval` tests, see [[Python file type]]).
+An *object definition* allows you to specify a value of an object type for actual argument values to functions or methods, or values & return values of variables and functions or methods. Object definitions can be used with `eval` tests for any target type except Python modules (for more on `eval` tests, see [[Python file type]]).
 
 An object definition always starts with `!object:` and contains the class of the object and any attributes of the object. For example, to create an instance of a `Date` class with `month`, `day`, and `year` attributes, use
 
