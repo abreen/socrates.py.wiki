@@ -29,7 +29,7 @@ We might want to create a test for student submissions of `date.py` to ensure th
 
 ## Example
 
-Here's an example file dictionary that uses object definitions in the test for the `__eq__` method:
+Here's an example file dictionary that uses object definitions in the test for the `__eq__` method. This test constructs a `Date` object representing January 1, 2015 and calls its `__eq__` method, passing in another `Date` object representing October 10, 2010. The expected return value of this method is `False`, since the dates are not the same.
 
     type: python
     path: date.py
