@@ -13,6 +13,19 @@ Key name          | Type              | Description
 `functions`       | list of functions | Functions in the file that should be present. See *Function dictionaries*.
 `classes`         | list of classes   | Classes in the file that should be present. See *Class dictionaries*.
 
+### Example
+
+Note that the keys given the empty list could have also been omitted entirely.
+
+    type: python
+    path: factoring.py
+    point_value: 50
+    error_deduction: 45
+    tests: []
+    variables: []
+    functions: []
+    classes: []
+
 ## Variable dictionaries
 
 *Variable dictionaries* specify a variable that should be defined in a Python module.
