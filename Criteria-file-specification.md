@@ -108,7 +108,7 @@ For example:
       1.00: "September 26, 2014 10:00 PM"
 
 For a file last modified at 3 PM on September 25, `socrates` applies no late penalty.  
-For a file last modified at 11 PM on September 25, `socrates` applies a 10% penalty.
+For a file last modified at 11 PM on September 25, `socrates` applies a 10% penalty.  
 For a file last modified at 11 PM on September 26, `socrates` applies a 100% penalty, giving the submission no credit.
 
 Any number of multipliers can be used. If the 1.0 multiplier is not listed, extremely late submissions will be allowed with the penalty reflected by the latest date.
