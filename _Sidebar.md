@@ -19,6 +19,7 @@
 
 # Specifications
 * [[Criteria file specification]]
+* [[Choice dictionaries]]
 
 ## File dictionaries
 *These pages also cover the supported test types.*
