@@ -21,7 +21,7 @@ Note that the keys given the empty list could have also been omitted entirely.
     path: factoring.py
     point_value: 50
     error_deduction: 45
-    tests: []
+    tests: []                       # module-level test dictionaries go in here
     variables: []
     functions: []
     classes: []
@@ -36,6 +36,15 @@ Key name          | Type              | Description
 ------------------|-------------------|-------------------------------------------------
 `variable_name`   | string            | The name of the variable as it appears in the code.
 `point_value`     | integer           | Deducted if the variable is missing.
+`tests`           | list of tests     | Tests designed for this variable. See *Test dictionaries*.
+
+### Example
+
+Note that the `tests` key is given the empty list. This key could alternatively be omitted.
+
+    variable_name: num_factors
+    point_value: 3
+    tests: []                       # test dictionaries go in here
 
 ## Function dictionaries
 
@@ -49,6 +58,15 @@ Key name          | Type              | Description
 `point_value`     | integer           | Deducted if the function is missing.
 `parameters`      | list of strings   | The names of the formal parameters. If tests of the function try to evaluate the function, it is done positionally, so the student is allowed to use different names. However, these names are used in the criteria file wherever values for them are needed.
 `tests`           | list of tests     | Tests designed for this function. See *Test dictionaries*.
+
+### Example
+
+Note that the `tests` key is given the empty list. This key could alternatively be omitted.
+
+    function_name: gcd
+    point_value: 5
+    parameters: ["a", "b"]
+    tests: []                       # test dictionaries go in here
 
 ## Class dictionaries
 
@@ -72,6 +90,20 @@ Key name          | Type              | Description
 `point_value`     | integer           | Deducted if the function is missing.
 `parameters`      | list of strings   | The names of the formal parameters. **Do not** specify `self`. The same rule about the names of these formal parameters given in *Function dictionaries* above holds here.
 `tests`           | list of tests     | Tests designed for this method. See *Test dictionaries*.
+
+### Example
+
+    class_name: Date
+    point_value: 15
+    methods:
+      - method_name: get_day_of_week
+        point_value: 5
+        parameters: []
+        tests: []                   # test dictionaries go in here
+      - method_name: add_days
+        point_value: 10
+        parameters: ["num_days"]
+        tests: []                   # test dictionaries go in here
 
 ## Test dictionaries
 
