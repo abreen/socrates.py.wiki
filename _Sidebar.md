@@ -19,8 +19,10 @@
 
 ### Specifications
 * [[Criteria file syntax]]
-* [[Python file type specification]]
-* [[Picobot file type specification]]
+
+#### File dictionaries
+* [[Python file type]]
+* [[Picobot file type]]
 
 ## Development
 * [[Third-party code]]
