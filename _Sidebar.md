@@ -21,6 +21,7 @@
 * [[Criteria file specification]]
 * [[Test sets]]
 * [[Choice pairs]]
+* [[Object definitions]]
 
 ## File dictionaries
 *These pages also cover the supported test types for each file type.*
