@@ -18,9 +18,10 @@
 * [[Writing custom scripts]]
 
 # Specifications
-* [[Criteria file syntax]]
+* [[Criteria file specification]]
 
 ## File dictionaries
+*These pages also cover the supported test types.*
 * [[Python file type]]
 * [[Picobot file type]]
 
