@@ -83,13 +83,17 @@ Here's a simple example of a complete criteria file:
 
 The following key-value pairs are at the "top level" of the criteria file and describe properties of the whole criteria file.
 
-### `name`
+Key name          | Type       | Description
+------------------|------------|-------------------------------------------------
+`name`            | string     | The name of the assignment. This value is used by `socrates` when it writes a grade file.
+`due`             | dictionary | A dictionary mapping late-penalty multipliers (real numbers between 0.0 and 1.0) to dates. `socrates` compares the modification date of the files in a student's submission to these dates and takes late penalties if applicable. See *`due` date format*.
+`group`           | string     | The grading group for this particular criteria. By convention, lower case letters starting from `"a"` are used.
+`hooks`           | dictionary | A mapping from *triggers* to lists of *hook* file names. See [[Writing hooks]].
+`files`           | list of file dictionaries | A list of files that `socrates` should expect in the student's submission directory. See *File dictionaries*.
 
-A string. The name of the assignment. This value is used by `socrates` when it writes a grade file.
+### `due` date format
 
-### `due`
-
-A dictionary mapping late-penalty multipliers to dates. `socrates` compares the modification date of the files in a student's submission to this date and takes late penalties if applicable. This date & time string should be of the following form:
+Note that the dates in the `due` dictionary should be of the following form:
 
     %B %d, %Y %I:%M %p
 
@@ -97,24 +101,9 @@ Or, as an example:
 
     November 7, 2014 10:10 PM
 
-A "grace period" interval can also be enabled which will extend all due dates by a specified interval.
+A "grace period" interval can also be used, which extends this due date universally by a given amount. See [[Configuring socrates]] for the `grace_period` configuration variable.
 
-### `group`
-
-A string. The grading group for this particular criteria. `socrates` supports writing several criteria files, each for different problems from the same assignment. This allows the grader or graders in a given group to grade only a subset of the problems in an assignment.
-
-By convention, lowercase letters have been chosen (e.g., `a` for the first problem in the assignment, `b` for the second, etc.).
-
-### `hooks`
-
-A dictionary mapping triggers to lists of hook file names. For a given mapping, the key must be a valid, known trigger string and the list should contain zero or more file names of executables located in the `hooks` directory. See [[Writing hooks]].
-
-### `files`
-
-A list of dictionaries specifying the files that `socrates` should expect in the student's submission directory. More information about the requirements for these dictionaries are available below.
-
-
-## Specifying file dictionaries
+## File dictionaries
 
 Minimally, a file dictionary must have the `type` and `path` attributes. Specifying `type` allows `socrates` to import the appropriate underlying implementation of the file type that knows how to parse the part of the YAML for that file. The `path` field allows `socrates`' grading code to open the file or take all the points for a file if it's missing.
 
