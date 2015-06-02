@@ -1,26 +1,26 @@
 * [[Home]]
 
-## Tutorial
+# Tutorial
 
 1. [[About socrates]]
 2. [[Installing socrates]]
 3. [[Configuring socrates]]
 4. [[Using socrates]]
 
-## Reference material
+# Reference material
 
-### For graders
+## For graders
 * [[Grading with socrates]]
 
-### For teaching staff
+## For teaching staff
 * [[Writing criteria files]]
 * [[Writing hooks]]
 * [[Writing custom scripts]]
 
-### Specifications
+# Specifications
 * [[Criteria file syntax]]
 
-#### File dictionaries
+## File dictionaries
 * [[Python file type]]
 * [[Picobot file type]]
 
