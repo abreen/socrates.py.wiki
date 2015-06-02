@@ -49,4 +49,4 @@ Here's an example file dictionary that uses object definitions in the test for t
                   "other": !object:Date {month: 10, day: 10, year: 2010}
                 value: False
 
-Note that the test of the `__eq__` method uses object definitions twice: first to describe the called object, and second when describing the class and attributes of the object that should be passed in.
+Note that the test of the `__eq__` method uses object definitions twice: first to describe the called object (the `before` key), and second when describing the class and attributes of the object that should be passed in (in the `parameters` dictionary).
