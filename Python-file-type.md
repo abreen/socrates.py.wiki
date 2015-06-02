@@ -66,7 +66,7 @@ Tests can be designed for modules, functions, and methods of classes. If a test 
 
 Some tests, like the `review` test, can be simply described for any kind of target, and therefore don't have special key-value pairs that are specific to any target. Those simple test types are shown first. The test types that need special instructions based on their target type are listed last.
 
-Test type      | Description
+Type           | Description
 ---------------|-------------------------------------------------
 `review`       | Shows the source code of a module, function, or method to the grader and waits for any deductions to be taken manually.
 `eval`         | Allows the criteria file author to have `socrates` run a module, function, or method of an object with specific parameters, and `socrates` can check the output, return value, or other properties for correctness.
