@@ -150,7 +150,7 @@ Below are the supported key-value pairs for each test target type.
 Key name          | Type    | Description
 ------------------|---------|-------------------------------------------------------------------------
 `input`           | string  | This input is sent to the standard in as if it were typed at the keyboard after the module runs. Standard C-style escape sequences (e.g., `"\n"`) can be used for newlines and tabs, but *be sure to use a double-quoted string*. See section 4.1.6 of [the YAML specification](http://yaml.org/spec/current.html).
-`output`          | string **or** [[choice pair|Choice pairs]]  | When the module is finished, all output it sent to the standard out is matched to this string. If the strings do not match, a deduction is taken. See the note for `input` above about escape sequences. Using a [[match pair|Match pairs]] also works here.
+`output`          | string **or** [[match pair|Match pairs]]  | When the module is finished, all output it sent to the standard out is matched to this string. If the strings do not match, a deduction is taken. See the note for `input` above about escape sequences. Using a [[match pair|Match pairs]] also works here.
 
 #### `eval` tests of variables
 
