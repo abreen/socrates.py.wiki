@@ -4,7 +4,7 @@ An object definition always starts with `!object:` and contains the class of the
 
     !object:Date {month: 12, day: 1, year: 2015}
 
-in the criteria file. Object definitions can be supplied as values in `arguments` if you need to pass in an object as an actual parameter. You can also used them for `value`, if you need to check that a function or method returns an object of a certain type with certain attributes. They are also used for `before` or `after`, to specify the state of a called object, both before and after a particular method call.
+in the criteria file. Object definitions can be supplied as values in `arguments` if you need to pass in an object as an actual parameter. You can also used them for `value`, if you need to check that a function or method returns an object of a certain type with certain attributes. They are also used for `before` or `after`, to specify the state of a called object, both before and after a method call being tested.
 
 For example: say we have the following solution to a problem given in a homework assignment, a small `Date` class in the file `date.py`:
 
