@@ -162,7 +162,7 @@ Key name          | Type    | Description
 
 #### `eval` tests of functions
 
-`eval` tests of functions support both `input` and `output`, just as when testing modules, and also support `arguments` and `value`, for specifying the values of the arguments with which to invoke the function, and the value that determines whether the function passes the test.
+`eval` tests of functions support both `input` and `output`, just as when testing modules, and also support `arguments` and `value`, for specifying the values of the arguments with which to invoke the function, and the expected return value.
 
 A function will fail a test if either its output does not match the expected output in `output`, or its return value does not match the expected value in `value`, or both.
 
@@ -170,5 +170,5 @@ Key name          | Type       | Description
 ------------------|------------|------------------------------------------------------------------------
 `arguments`       | dictionary | A dictionary mapping the names of the formal parameters to actual values `socrates` will use when calling the function. For the values, any YAML type will work, in addition to [[object definitions|Object definitions]].
 `input`           | string  | This input is sent to the standard in as if it were typed at the keyboard after the module runs. See the `input` key for module tests above.
-`output`          | string **or** [[match pair|Match pairs]]  | When the function returns, all output it sent to the standard out is matched. See the `output` key for module tests above.
-`value`           | *any*      | The expected return value. If the function doesn't return this value, the test fails. [[Object definitions]] can be used in addition to the usual YAML types.
+`output`          | string **or** [[match pair|Match pairs]]  | When the function returns, all output it sent to the standard out is matched. See the `output` key for module tests above. If the function doesn't match this output, the test is failed.
+`value`           | *any*      | The expected return value. If the function doesn't return this value, the test is failed. [[Object definitions]] can be used in addition to the usual YAML types.
