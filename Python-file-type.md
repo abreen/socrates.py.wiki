@@ -2,7 +2,7 @@ A Python file's type is `python`. This type of file dictionary also accepts many
 
 ## Possible key-value pairs
 
-Key name          | Data type         | Description
+Key name          | Type              | Description
 ------------------|-------------------|-------------------------------------------------
 `type`            | string            | Set to `python`.
 `path`            | string            | The name of the `.py` file, including the `.py` extension. As with all other types of file dictionaries, **it is required**.
@@ -17,7 +17,7 @@ Key name          | Data type         | Description
 
 Here are the possible key-value pairs for a Python function dictionary:
 
-Key name          | Data type         | Description
+Key name          | Type              | Description
 ------------------|-------------------|-------------------------------------------------
 `function_name`   | string            | The name of the function as it appears in the code.
 `parameters`      | list of strings   | The names of the formal parameters. If tests of the function try to evaluate the function, it is done positionally, so the student is allowed to use different names. However, these names are used in the criteria file wherever values for them are needed.
