@@ -143,6 +143,15 @@ Key name          | Type                                 | Description
 
 Below are the supported key-value pairs for each test target type.
 
+#### `eval` tests of modules
+
+`socrates` imports a Python module in order to inspect its contents, but it can also re-import and effectively re-run the module and inspect its output. It can also run the module while simulating input typed at the keyboard, in case the module contains module-level code that uses `input()`.
+
+Key name          | Type    | Description
+------------------|---------|-------------------------------------------------------------------------
+`input`           | string  | This input is sent to the standard in as if it were typed at the keyboard after the module runs. Standard C-style escape sequences (e.g., `"\n"`) can be used for newlines and tabs, but *be sure to use a double-quoted string*. See section 4.1.6 of [the YAML specification](http://yaml.org/spec/current.html).
+`output`          | string  | When the module is finished, all output it sent to the standard out is matched to this string. If the strings do not match, a deduction is taken. See the note for `input` above about escape sequences. Using a [[match pair|Match pairs]] also works here.
+
 #### `eval` tests of variables
 
 `eval` tests for variables are special; in addition to the above, they only support one more key-value pair.
