@@ -33,6 +33,7 @@ Here's an example file dictionary that uses object definitions in the test for t
 
     type: python
     path: date.py
+    point_value: 10
     classes:
       - class_name: Date
         point_value: 10
