@@ -9,8 +9,20 @@ Key name          | Type              | Description
 `point_value`     | integer           | The total value of the file. If the file is missing, `socrates` deducts this point value and moves on to the next file.
 `error_deduction` | integer           | Deducted from a student's score when there was a fatal error importing the Python file. Any `ImportError` causes this deduction to be taken, notably `SyntaxError`. This is because Python will not load *any* part of the file as a result of a `SyntaxError`.
 `tests`           | list of tests     | All tests of the entire Python file. See *Test dictionaries*.
+`variables`       | list of variables | Variables in the file that should be present. See *Variable dictionaries*.
 `functions`       | list of functions | Functions in the file that should be present. See *Function dictionaries*.
 `classes`         | list of classes   | Classes in the file that should be present. See *Class dictionaries*.
+
+## Variable dictionaries
+
+*Variable dictionaries* specify a variable that should be defined in a Python module.
+
+Here are the possible key-value pairs for a Python variable dictionary:
+
+Key name          | Type              | Description
+------------------|-------------------|-------------------------------------------------
+`variable_name`   | string            | The name of the variable as it appears in the code.
+`point_value`     | integer           | Deducted if the variable is missing.
 
 ## Function dictionaries
 
