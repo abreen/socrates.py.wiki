@@ -5,7 +5,7 @@ Briefly: a YAML document is simply a key-value dictionary (a.k.a., an associativ
 **Note**  
 In the official YAML specification, the key-value dictionary is referred to as a *map*. However, this documentation will refer to such an object as a *dictionary*.
 
-## Top-level key-value pairs
+## Top level key-value pairs
 
 The following key-value pairs are at the "top level" of the criteria file and describe properties of the whole criteria file.
 
