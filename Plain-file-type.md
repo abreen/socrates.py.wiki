@@ -11,9 +11,12 @@ Key name          | Type              | Description
 
 ### Example
 
+Note that we give an empty list value to the `tests` key. This is not required; the `tests` key may be omitted entirely.
+
     type: plain
     path: reflection.txt
     point_value: 10
+    tests: []
 
 ## Test dictionaries
 
