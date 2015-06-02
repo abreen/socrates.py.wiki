@@ -128,6 +128,16 @@ Key name          | Type                                 | Description
 `description`     | string                               | A description shown to the grader before giving them a list of deductions. This description is also written to the grade file if a deduction is taken.
 `deduction`       | integer **or** [[choice pair|Choice pairs]] | If set to an integer, the grader is asked whether the test should pass or fail, and if the grader fails the test, the integer's value is used as the deduction. If a choice dictionary is used, it determines whichever deductions, if any, are used. See [[Choice pairs]].
 
+#### Example
+
+Here's an example of a `review` test for a function (although this would work for any target type):
+
+    type: review
+    description: "function must have a docstring"
+    deduction: 2
+
+`socrates` will first print the definition of the function to the screen. It will then show the description to the grader, and ask whether the deduction should apply.
+
 ### `eval` tests
 
 `eval` tests can be written for a module, variable, function, or method. The supported key-value pairs and behavior of the tests vary based on the type of their target. However, some of the key-value pairs and their behaviors are shared across different target types.
