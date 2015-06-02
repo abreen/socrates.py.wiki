@@ -23,6 +23,7 @@
 
 ## File dictionaries
 *These pages also cover the supported test types.*
+* [[Plain file type]]
 * [[Python file type]]
 * [[Picobot file type]]
 * [[HMMM file type]]
