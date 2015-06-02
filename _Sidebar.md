@@ -20,12 +20,13 @@
 # Specifications
 *   [[Criteria file specification]]
 *   [[Test sets]]
-*   [[Choice pairs]]
 
 ## File dictionaries
 *These pages also cover the supported test types for each file type.*
 *   [[Plain file type]]
 *   [[Python file type]]
+    *   [[Choice pairs]]
+    *   [[Match pairs]]
     *   [[Object definitions]]
 *   [[Picobot file type]]
 *   [[HMMM file type]]
