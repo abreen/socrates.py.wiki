@@ -97,11 +97,23 @@ Note that the dates in the `due` dictionary should be of the following form:
 
     %B %d, %Y %I:%M %p
 
-Or, as an example:
+For example:
 
     November 7, 2014 10:10 PM
 
-A "grace period" interval can also be used, which extends this due date universally by a given amount. See [[Configuring socrates]] for the `grace_period` configuration variable.
+`socrates` will inspect the specified dates in chronological order and find the first date and time that comes after the date and time contained in the modification date of the file. If the modification date of the file comes before any of the specified dates, no late penalty is applied. For example, take this `due` definition from the example at the top of this page:
+
+    due:
+      0.10: "September 25, 2014 10:00 PM"
+      1.00: "September 26, 2014 10:00 PM"
+
+For a file last modified at 3 PM on September 25, `socrates` applies no late penalty.  
+For a file last modified at 11 PM on September 25, `socrates` applies a 10% penalty.
+For a file last modified at 11 PM on September 26, `socrates` applies a 100% penalty, giving the submission no credit.
+
+Any number of multipliers can be used. If the 1.0 multiplier is not listed, extremely late submissions will be allowed with the penalty reflected by the latest date.
+
+A "grace period" interval can also be used, which simply extends all due dates universally by a given amount. See [[Configuring socrates]] for the `grace_period` configuration variable.
 
 ## File dictionaries
 
