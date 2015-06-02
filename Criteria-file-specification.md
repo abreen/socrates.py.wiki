@@ -113,7 +113,7 @@ For a file last modified at 11 PM on September 26, `socrates` applies a 100% pen
 
 Any number of multipliers can be used. If the 1.0 multiplier is not listed, extremely late submissions will be allowed with the penalty reflected by the latest date.
 
-A "grace period" interval can also be used, which simply extends all due dates universally by a given amount. See [[Configuring socrates]] for the `grace_period` configuration variable.
+A "grace period" interval can also be used, which simply extends all due dates universally by a given amount of time. See [[Configuring socrates]] for the `grace_period` configuration variable.
 
 ## File dictionaries
 
