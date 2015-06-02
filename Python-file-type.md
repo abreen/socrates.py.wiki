@@ -164,7 +164,7 @@ Key name          | Type    | Description
 
 #### `eval` tests of variables
 
-`eval` tests for variables are special; in addition to the above, they only support one more key-value pair.
+`eval` tests for variables are special; they only support one more key-value pair.
 
 Key name          | Type    | Description
 ------------------|---------|-------------------------------------------------------------------------
