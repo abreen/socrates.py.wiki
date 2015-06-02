@@ -64,7 +64,7 @@ Here's a simple example of a complete criteria file:
       # after this date, a 100% penalty is taken
       1.00: "September 26, 2014 10:00 PM"
 
-    # external programs socrates can run at various points ('triggers')
+    # external programs socrates can run ('hooks') at various points ('triggers')
     hooks:
       # socrates will run the "ps2b-cleanup.sh" shell script before exiting
       before_exit: ['ps2b-cleanup.sh']
