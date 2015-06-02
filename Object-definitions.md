@@ -15,7 +15,9 @@ For example: say we have the following solution to a problem given in a homework
             self.year = year
 
         def __eq__(self, other):
-            return self.year == other.year and self.month == other.month and self.day == other.day
+            return self.year == other.year and \
+                   self.month == other.month and \
+                   self.day == other.day
 
 We might want to create a test for student submissions of `date.py` to ensure that the `__eq__` method is implemented properly. However the `other` parameter of the `__eq__` method is a Python object, something that the YAML format does not directly support. Our solution to this is the object definition.
 
