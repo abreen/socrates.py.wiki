@@ -19,6 +19,7 @@
 
 # Specifications
 * [[Criteria file specification]]
+* [[Test sets]]
 * [[Choice pairs]]
 
 ## File dictionaries
