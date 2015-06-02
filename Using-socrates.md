@@ -13,7 +13,7 @@ This page assumes that `socrates` is installed and configured such that simply t
 * *batch* mode, in which `socrates` runs itself as a subprocess, once for each of the specified submission directories
 * *submit* mode, in which graders can submit grade files to a grading coordinator
 
-There are also other modes. `edit` mode allows a grading coordinator to safely edit a criteria file. See [[Writing-criteria-files]] for more information on `edit` mode.
+There are also other modes. `edit` mode allows a grading coordinator to safely edit a criteria file. See [[Writing criteria files]] for more information on `edit` mode.
 
 ### Built-in usage information
 
