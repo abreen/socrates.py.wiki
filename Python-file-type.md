@@ -175,7 +175,7 @@ Key name          | Type       | Description
 
 #### `eval` tests of methods
 
-As with functions, `arguments`, `input`, `output`, and `value` are supported, and they work just as functions do. With methods, however, a called object must be specified. This is done by specifying the "pre-state" of the object in `before`. If `after` is also specified, mutations to the called object can be tested.
+As with functions, `arguments`, `input`, `output`, and `value` are supported, and they work just as functions do. With methods, however, a called object must be specified. This is done by including the "pre-state" of the object in the `before` key. If `after` is also given, mutations to the called object can be tested.
 
 A method will fail an `eval` test if any of the following hold: its output does not match the expected output in `output`, its return value does not match the expected value in `value`, or for any attribute given in the object definition for `after`, the state of the object after the method call does not match the expected state.
 
