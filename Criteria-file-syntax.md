@@ -5,6 +5,8 @@ Briefly: a YAML document is simply a key-value dictionary (a.k.a., an associativ
 **Note**  
 In the official YAML specification, the key-value dictionary is referred to as a *map*. However, this documentation will refer to such an object as a *dictionary*, to create a convenient correspondence to Python.
 
+## Example
+
 Here's a simple example of a complete criteria file:
 
     ---
@@ -120,4 +122,4 @@ In the example at the top of this page, there is only one file dictionary, the o
 
 ### Creating file dictionaries for particular file types
 
-See the sidebar for detailed coverage of the supported file types. A full list of the supported file types are available on the [[About socrates]] page.
+See the sidebar for detailed coverage of the supported file types. A full list of the supported file types is available on the [[About socrates]] page.
