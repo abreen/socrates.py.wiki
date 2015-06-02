@@ -107,25 +107,46 @@ Key name          | Type              | Description
 
 ## Test dictionaries
 
-Tests can be designed for modules, functions, and methods of classes. If a test is designed for a function, for example, it is listed in the function dictionary's `tests` list and that function is known as the test's *target*. 
+Tests can be designed for modules, variables, functions, and methods of classes. If a test is designed for a function, for example, it is listed in the function dictionary's `tests` list and that function is known as the test's *target*.
 
-Some tests, like the `review` test, can be simply described for any kind of target, and therefore don't have special key-value pairs that are specific to any target. Those simple test types are shown first. The test types that need special instructions based on their target type are listed last.
+Some tests, like the `review` test, can be simply described for any kind of target, and therefore don't have special key-value pairs that are specific to any target. It is shown first. The test types that need special instructions based on their target type are listed last.
+
+Here is a list of all supported test types for Python files:
 
 Type           | Description
 ---------------|-------------------------------------------------
 `review`       | Shows the source code of a module, function, or method to the grader and waits for any deductions to be taken manually.
-`eval`         | Allows the criteria file author to have `socrates` run a module, function, or method of an object with specific parameters, and `socrates` can check the output, return value, or other properties for correctness.
+`eval`         | Allows the criteria file author to have `socrates` run a module or evaluate a variable, function, or method of an object with specific parameters, having `socrates` can check the output, return value, or other properties for a specified value.
 
 ### `review` tests
 
-These key-value pairs work for any kind of target. If the test's target is a module, the `review` test prints the entire module to the standard out. If the target is a function or method, the `review` test prints just the function or method definition.
+These key-value pairs work for any kind of target. If the test's target is a module, the `review` test prints the entire module to the standard out. If the target is a function or method, the `review` test prints just the function or method definition. If the target is a variable, only the line on which the variable is defined is shown.
 
 Key name          | Type                                 | Description
-------------------|--------------------------------------|-------------------------------------------------
+------------------|--------------------------------------|----------------------------------------------
 `type`            | string                               | Set to `review`.
 `description`     | string                               | A description shown to the grader before giving them a list of deductions. This description is also written to the grade file if a deduction is taken.
 `deduction`       | integer **or** a [[choice pair|Choice pairs]] | If set to an integer, the grader is asked whether the test should pass or fail, and if the grader fails the test, the integer's value is used as the deduction. If a choice dictionary is used, it determines whichever deductions, if any, are used. See [[Choice pairs]].
 
 ### `eval` tests
 
-Coming soon!
+`eval` tests can be written for a module, variable, function, or method. The supported key-value pairs and behavior of the tests vary based on the type of their target. However, some of the key-value pairs and their behaviors are shared across different target types.
+
+Here are the key-value pairs that work the same across all target types:
+
+Key name          | Type                                 | Description
+------------------|--------------------------------------|----------------------------------------------
+`type`            | string                               | Set to `eval`.
+`description`     | string                               | A description shown to the grader before giving them a list of deductions and written to the grade file if a deduction is taken.
+`deduction`       | integer                              | If `socrates` determines that the test fails, it deducts this point value.
+`prompt`          | Boolean                              | Causes `socrates` to ask the grader for confirmation before failing a test automatically.
+
+Below are the supported key-value pairs for each test target type.
+
+#### `eval` tests of variables
+
+`eval` tests for variables are special; in addition to the above, they only support one more key-value pair.
+
+Key name          | Type    | Description
+------------------|---------|-------------------------------------------------------------------------
+`value`           | *any*   | The test fails if the actual value of the variable differs from this. Note that, in addition to the standard Python built-in types, values of object types can also be specified; see [[Object definitions]].
