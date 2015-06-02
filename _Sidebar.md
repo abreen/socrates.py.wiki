@@ -22,7 +22,7 @@
 * [[Choice dictionaries]]
 
 ## File dictionaries
-*These pages also cover the supported test types.*
+*These pages also cover the supported test types for each file type.*
 * [[Plain file type]]
 * [[Python file type]]
 * [[Picobot file type]]
