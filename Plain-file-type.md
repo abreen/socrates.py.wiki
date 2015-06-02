@@ -38,8 +38,8 @@ Key name          | Type                                 | Description
 Here's an example that uses a choice pair:
 
     type: review
-    description: "student must use proper code style"
+    description: "student must reference the three sources"
     deduction:
-        "*": [{2: "does not use consistent indentation"},
-              {1: "uses improper variable names"},
-              {3: "does not use proper comments"}]
+      "1": [{6: "does not reference any sources"},
+            {3: "references only one source"},
+            {2: "references only two sources"}]
