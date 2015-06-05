@@ -18,6 +18,8 @@
 *   [[Writing custom scripts]]
 
 # Specifications
+*   [[Dropbox directory structure]]
+*   [[Criteria directory structure]]
 *   [[Criteria file specification]]
 *   [[Test sets]]
 
