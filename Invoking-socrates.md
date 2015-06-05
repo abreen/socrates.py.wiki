@@ -111,13 +111,4 @@ Here's the output of `socrates submit --help`:
 
 Note that, if any of the specified submission directories do not actually contain a grade file, `socrates` will skip that directory without error. However, it will print a warning message.
 
-This mode will copy the grade files to the *dropbox* directory, the directory that stores all the grade files for each student. The *dropbox* directory structure is as follows:
-
-    dropbox/
-        submission-directory-name/
-            assignment/
-                grade-for-group-a.txt
-                grade-for-group-b.txt
-                ...
-
-Since submission directories usually are named for the student whose submissions it contains (e.g., with a user name of some sort), the dropbox will organize grades by the student's name, then by assignment, and finally by group. If `socrates` finds an empty dropbox, or finds that there is no existing directory for a student, it will create it with "open" permissions (if possible).
+This mode will copy the grade files to the *dropbox* directory, the directory that stores all the grade files for each student. See [[Dropbox directory structure]] for more information about how `socrates` manages the directory.
