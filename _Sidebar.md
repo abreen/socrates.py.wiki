@@ -2,6 +2,7 @@
 
 # Tutorials
 
+## Introduction
 1.  [[About socrates]]
 2.  [[Installing socrates]]
 3.  [[Configuring socrates]]
