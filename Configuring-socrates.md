@@ -9,8 +9,8 @@ If you write your own configuration file from scratch, be sure to put the variab
 Name             | Type        | Description
 -----------------|-------------|--------------------------------------------------------------
 `static_dir`     | path        | The full path to the *static directory*. A directory containing any "static" files that tests might need (e.g., an output file to run a `diff` test against).
-`dropbox_dir`    | path        | The full path to the *dropbox directory*. A directory to which grade files are copied when `socrates` is invoked in `submit` mode. See *Dropbox directory structure*.
-`criteria_dir`   | path        | The full path to the directory where criteria files are stored. See *Criteria directory structure*.
+`dropbox_dir`    | path        | The full path to the *dropbox directory*. A directory to which grade files are copied when `socrates` is invoked in `submit` mode. See [[Dropbox directory structure]].
+`criteria_dir`   | path        | The full path to the directory where criteria files are stored. See [[Criteria directory structure]].
 `grace_period`   | integer     | The number of seconds to add to all due dates as a "grace period". This can be used to allow slightly late submissions.
 
 Note that if you are using [Apollo](http://github.com/abreen/Apollo) to handle file uploads (the set of PHP scripts that integrate with `socrates`), you should set `grace_period` to be the same as the grace period set up in your Apollo configuration file.
