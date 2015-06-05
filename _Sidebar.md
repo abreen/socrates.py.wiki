@@ -5,7 +5,7 @@
 1.  [[About socrates]]
 2.  [[Installing socrates]]
 3.  [[Configuring socrates]]
-4.  [[Using socrates]]
+4.  [[Invoking socrates]]
 
 # Reference material
 
